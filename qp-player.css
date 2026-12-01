@@ -1,0 +1,78 @@
+/* Compact bottom player for verse recitation and continuous play.
+   Uses only theme variables, so every theme follows. */
+.qp{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:55;
+  width:min(540px,calc(100% - 20px));transform:translate(-50%,140%);opacity:0;pointer-events:none;
+  transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .25s ease;
+  display:flex;align-items:center;gap:10px;padding:9px 10px 9px 9px;border-radius:20px;
+  background:color-mix(in srgb,var(--card) 92%,transparent);
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+  border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line));
+  box-shadow:0 14px 34px -12px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.08);
+  overflow:hidden;font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif}
+.qp.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+
+/* thin gold progress line along the top edge */
+.qp-bar{position:absolute;left:0;top:0;height:2.5px;width:0;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 55%,transparent),var(--gold));
+  transition:width .4s ease;border-radius:0 2px 2px 0}
+
+/* left: verse badge + names (tap = go to the verse) */
+.qp-info{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:10px;
+  background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;color:inherit;font:inherit}
+.qp-badge{flex:none;min-width:48px;height:42px;padding:0 8px;border-radius:13px;display:grid;place-items:center;
+  background:color-mix(in srgb,var(--gold) 13%,transparent);
+  border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);
+  color:color-mix(in srgb,var(--gold) 70%,var(--ink));
+  font:700 13.5px/1 Inter,-apple-system,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.qp-text{min-width:0;display:flex;flex-direction:column;gap:4px}
+.qp-name{font:400 16px/1.15 Marcellus,Georgia,serif;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qp-sub{font:600 11px/1.1 Inter,-apple-system,sans-serif;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.qp-sub b{color:var(--gold);font-weight:700}
+
+/* right: controls */
+.qp-ctl{flex:none;display:flex;align-items:center;gap:4px}
+.qp-btn{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:transparent;border:0;padding:0;cursor:pointer;color:var(--ink);
+  transition:background .2s,color .2s,transform .15s}
+.qp-btn svg{width:19px;height:19px;display:block}
+.qp-btn:disabled{opacity:.3;cursor:default}
+.qp-main{width:46px;height:46px;background:var(--gold);color:var(--card);
+  box-shadow:0 6px 16px -6px color-mix(in srgb,var(--gold) 80%,transparent)}
+.qp-main svg{width:20px;height:20px}
+.qp-x{width:30px;height:30px;color:var(--muted);margin-left:2px}
+.qp-x svg{width:15px;height:15px}
+@media (hover:hover){
+  .qp-btn:not(:disabled):hover{background:color-mix(in srgb,var(--gold) 14%,transparent);color:var(--gold)}
+  .qp-main:hover{background:color-mix(in srgb,var(--gold) 85%,var(--ink)) !important;color:var(--card) !important}
+  .qp-info:hover .qp-name{color:var(--gold)}
+}
+.qp-btn:not(:disabled):active{transform:scale(.92)}
+.qp-btn:focus-visible,.qp-info:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* gentle "now playing" pulse on the badge while sound is playing */
+.qp.on:not(.paused) .qp-badge{animation:qpPulse 2.4s ease-in-out infinite}
+@keyframes qpPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--gold) 0%,transparent)}
+  50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--gold) 16%,transparent)}}
+
+/* keep page content and the Ask button clear of the player */
+body.qp-on main{padding-bottom:96px !important}
+body.qp-on .fab-ask{bottom:calc(92px + env(safe-area-inset-bottom,0px)) !important;transition:bottom .3s}
+
+@media (max-width:520px){
+  .qp{width:calc(100% - 16px);bottom:calc(10px + env(safe-area-inset-bottom,0px));gap:8px;padding:8px 8px 8px 8px;border-radius:18px}
+  .qp-badge{min-width:44px;height:40px;font-size:12.5px;border-radius:12px}
+  .qp-name{font-size:15px}
+  .qp-sub{font-size:10.5px}
+  .qp-ctl{gap:2px}
+  .qp-btn{width:36px;height:36px}
+  .qp-main{width:44px;height:44px}
+  .qp-x{width:28px;height:28px;margin-left:0}
+  body.qp-on .fab-ask{bottom:calc(84px + env(safe-area-inset-bottom,0px)) !important}
+}
+@media (max-width:360px){ .qp-badge{display:none} }
+@media (prefers-reduced-motion:reduce){
+  .qp{transition:opacity .2s}
+  .qp.on:not(.paused) .qp-badge{animation:none}
+}

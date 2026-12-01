@@ -1,0 +1,109 @@
+/* GodAlone Quran — sura cards & chapter header styling (picture-free, CSS only).
+   Restyles the existing "All 114 chapters" cards and the chapter header; adds a Mecca emblem (Kaaba) to
+   Meccan suras and a Madina emblem (green dome) to Medinan suras. Emblems: emblem-mecca.webp, emblem-madina.webp.
+   To switch off: remove the <link ... sura-cards.css> line from index.html. */
+
+/* ---------- "All 114 chapters" cards on the home page ---------- */
+.ws-card:has(.chip-num) {
+  --tint: var(--gold);
+  position: relative;
+  display: flex !important;
+  flex-direction: column-reverse;        /* Arabic name on top, details below */
+  align-items: stretch !important;
+  justify-content: flex-end !important;
+  gap: 4px !important;
+  min-height: 170px;
+  padding: 16px 12px 15px !important;
+  text-align: center;
+  overflow: hidden;
+  border-left-width: 1px !important;
+  border-radius: 18px !important;
+  background-color: var(--card);
+  background-image:
+    linear-gradient(180deg, color-mix(in srgb, var(--tint) 16%, transparent) 0%, transparent 62%),
+    var(--pattern);
+  box-shadow: inset 0 -4px 0 var(--tint), var(--shadow);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.ws-card:has(.chip-num)[style*="--emerald"] { --tint: var(--emerald); }
+.ws-card:has(.chip-num)[style*="--gold"]    { --tint: var(--gold); }
+.ws-card:has(.chip-num):hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--tint) 60%, var(--line));
+  box-shadow: inset 0 -4px 0 var(--tint), 0 10px 24px color-mix(in srgb, var(--tint) 22%, transparent);
+}
+/* number: small diamond in the top-left corner */
+.ws-card:has(.chip-num) .chip-num { position: absolute; top: 15px; left: 15px; }
+/* Mecca / Madina emblem in the top-right corner */
+.ws-card:has(.chip-num)::after {
+  content: "";
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  width: 42px;
+  height: 42px;
+  background: url("emblem-mecca.webp") center / contain no-repeat;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .28));
+  pointer-events: none;
+}
+.ws-card:has(.chip-num)[style*="--gold"]::after { background-image: url("emblem-madina.webp"); }
+/* big Arabic name */
+.ws-card:has(.chip-num) .font-arabic {
+  font-size: 34px !important;
+  line-height: 1.55 !important;
+  padding: 24px 0 6px;
+  color: var(--ink) !important;
+  text-align: center;
+  text-shadow: 0 1px 0 color-mix(in srgb, var(--tint) 25%, transparent);
+}
+/* names: allow wrapping, centred */
+.ws-card:has(.chip-num) .min-w-0 { min-width: 0; width: 100%; }
+.ws-card:has(.chip-num) .truncate { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+.ws-card:has(.chip-num) .font-semibold { font-size: 14.5px !important; line-height: 1.25 !important; }
+.ws-card:has(.chip-num) .chip-num ~ div { text-align: center; }
+
+@media (max-width: 520px) {
+  .ws-card:has(.chip-num) { min-height: 158px; padding: 14px 10px 13px !important; border-radius: 16px !important; }
+  .ws-card:has(.chip-num) .font-arabic { font-size: 28px !important; padding-top: 22px; }
+  .ws-card:has(.chip-num) .chip-num { top: 12px; left: 12px; }
+  .ws-card:has(.chip-num)::after { width: 30px; height: 30px; top: 9px; right: 9px; }
+}
+
+/* ---------- chapter header card ---------- */
+section.ws-card.rounded-3xl:has(.icon-btn[title="Previous chapter"]) {
+  position: relative;
+  overflow: hidden;
+  border-top: 3px solid var(--gold);
+  background-color: var(--card);
+  background-image:
+    radial-gradient(120% 85% at 50% 0%, color-mix(in srgb, var(--gold) 16%, transparent) 0%, transparent 62%),
+    var(--pattern);
+  padding-top: 26px !important;
+  padding-bottom: 30px !important;
+}
+/* big Mecca / Madina emblem above the chapter label (needs data-type on the label, set in app.js) */
+section.ws-card.rounded-3xl:has(.eyebrow[data-type])::before {
+  content: "";
+  display: block;
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 12px;
+  background: url("emblem-mecca.webp") center / contain no-repeat;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, .28));
+}
+section.ws-card.rounded-3xl:has(.eyebrow[data-type="Medinan"])::before { background-image: url("emblem-madina.webp"); }
+section.ws-card.rounded-3xl:has(.icon-btn[title="Previous chapter"]) .font-arabic {
+  font-size: clamp(48px, 10vw, 68px) !important;
+  line-height: 1.45 !important;
+  text-shadow: 0 2px 0 color-mix(in srgb, var(--gold) 28%, transparent);
+}
+section.ws-card.rounded-3xl:has(.icon-btn[title="Previous chapter"]) .eyebrow {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  background: color-mix(in srgb, var(--gold) 10%, transparent);
+}
+@media (max-width: 520px) {
+  section.ws-card.rounded-3xl:has(.eyebrow[data-type])::before { width: 66px; height: 66px; }
+}

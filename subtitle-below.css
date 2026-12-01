@@ -1,0 +1,17 @@
+/* Verse subtitles (section headings) placed inside the verse card, each language's subtitle right above its own verse (23 Nov 2026):
+   Arabic, English subtitle, English verse, Tamil subtitle, Tamil verse, Hindi subtitle, Hindi verse, then footnotes.
+   Pure CSS (no change to app.js). Remove the <link> tag for subtitle-below.css in index.html to undo. */
+.ws-card:has(> .text-center.mb-3){display:flex;flex-direction:column}
+.ws-card:has(> .text-center.mb-3) > *{order:8}
+.ws-card:has(> .text-center.mb-3) > .justify-between{order:0}
+.ws-card:has(> .text-center.mb-3) > .font-arabic{order:1}
+.ws-card:has(> .text-center.mb-3) > div.text-center.mb-3{margin:.9rem 0 0}
+.ws-card:has(> .text-center.mb-3) > div.text-center.font-display{order:2}
+.ws-card:has(> .text-center.mb-3) > p.verse-en{order:3}
+.ws-card:has(> .text-center.mb-3) > div.text-center.font-tamil{order:4}
+.ws-card:has(> .text-center.mb-3) > p.font-tamil{order:5}
+.ws-card:has(> .text-center.mb-3) > div.text-center.font-hindi{order:6}
+.ws-card:has(> .text-center.mb-3) > p.font-hindi{order:7}
+.ws-card:has(> div.text-center.font-display.mb-3) > p.verse-en,
+.ws-card:has(> div.text-center.font-tamil.mb-3) > p.font-tamil,
+.ws-card:has(> div.text-center.font-hindi.mb-3) > p.font-hindi{margin-top:.4rem}

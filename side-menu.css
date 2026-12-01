@@ -1,0 +1,36 @@
+/* GodAlone Quran - calm gold side menu: neutral chapter names, one gold accent for numbers, hover and current chapter.
+   To switch off: remove the side-menu.css link line from index.html. */
+
+html body .sidebar .chap-row[data-n]{--sc:color-mix(in srgb,var(--gold) 75%,var(--ink));--sc-mid:var(--gold);--sc-soft:color-mix(in srgb,var(--gold) 12%,transparent);--sc-line:color-mix(in srgb,var(--gold) 55%,transparent);padding:9px 10px;gap:12px;border-radius:12px;transition:background .18s ease,border-color .18s ease}
+html body .sidebar .chap-row[data-n] .flex-1 > .block:first-child{color:var(--ink) !important;font-weight:600}
+html body .sidebar .chap-row[data-n] .chap-badge{width:28px;height:28px;font-size:12.5px;transition:background-color .18s ease,color .18s ease,border-color .18s ease}
+html body .sidebar .chap-row[data-n]:hover{background:color-mix(in srgb,var(--gold) 9%,transparent);border-color:color-mix(in srgb,var(--gold) 28%,transparent)}
+html body .sidebar .chap-row[data-n]:hover .chap-badge{background:var(--gold);border-color:var(--gold);color:var(--bg-soft)}
+html body .sidebar .chap-row.cur[data-n]{background:color-mix(in srgb,var(--gold) 14%,transparent);border-color:color-mix(in srgb,var(--gold) 60%,transparent);box-shadow:inset 3px 0 0 var(--gold)}
+html body .sidebar .chap-row.cur[data-n] .chap-badge{background:var(--gold);border-color:var(--gold);color:var(--bg-soft)}
+html body .sidebar .chap-row[data-n] > span:last-child{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+html body .sidebar .side-link{border-radius:10px;transition:background .18s ease}
+html body .sidebar .side-link:hover{background:color-mix(in srgb,var(--gold) 9%,transparent)}
+
+/* v2 (24 Nov 2026): Arabic name beside the English name; Tamil and Hindi
+   names brighter, a little bigger and shown in full (wrap, no "..."). */
+html body .sidebar .chap-row .chap-top{display:flex;align-items:center;gap:8px;min-width:0}
+html body .sidebar .chap-row .chap-en{flex:1 1 auto;min-width:0;font-size:13.5px;font-weight:600;
+  color:var(--ink) !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .sidebar .chap-row .chap-ar{flex:none;font-size:18px;line-height:1.25;
+  color:color-mix(in srgb,var(--gold) 72%,var(--ink));direction:rtl}
+html body .sidebar .chap-row .chap-ta,
+html body .sidebar .chap-row .chap-hi{display:block;font-size:12.5px;line-height:1.4;margin-top:2px;
+  color:color-mix(in srgb,var(--ink) 80%,transparent) !important;
+  white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+html body .sidebar .chap-row .chap-hi{font-size:12.5px}
+html body .sidebar .chap-row.cur .chap-ar{color:var(--gold)}
+@media (hover:hover){html body .sidebar .chap-row:hover .chap-ar{color:var(--gold)}}
+html body .sidebar .chap-row{align-items:flex-start}
+html body .sidebar .chap-row .chap-badge{margin-top:2px}
+html body .sidebar .chap-row > span:last-child{margin-top:4px}
+
+html body .sidebar .chap-row{position:relative}
+html body .sidebar .chap-row > span:last-child{position:absolute;right:10px;bottom:9px;margin:0 !important;font-size:10.5px}
+html body .sidebar .chap-row .chap-ta,html body .sidebar .chap-row .chap-hi{padding-right:34px;font-size:13px;color:color-mix(in srgb,var(--ink) 86%,transparent) !important}
+html body .sidebar .chap-row .chap-top{padding-right:2px}

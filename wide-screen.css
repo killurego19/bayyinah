@@ -1,0 +1,26 @@
+/* Wide screens (computer and large tablet) only. Phones and small tablets are not touched. Undo: delete the wide-screen.css link line in index.html */
+@media (min-width:1280px){
+  html body main[class*="max-w-"]{max-width:1100px !important}
+  html body footer[class*="max-w-"]{max-width:1100px !important}
+}
+@media (min-width:1700px){
+  html body main[class*="max-w-"]{max-width:1260px !important}
+  html body footer[class*="max-w-"]{max-width:1260px !important}
+}
+@media (min-width:2200px){
+  html body main[class*="max-w-"]{max-width:1500px !important}
+  html body footer[class*="max-w-"]{max-width:1500px !important}
+}
+@media (min-width:2800px){
+  html body main[class*="max-w-"]{max-width:1760px !important}
+  html body footer[class*="max-w-"]{max-width:1760px !important}
+}
+
+/* 25-11-2026: big screens (1024px+) - English/Tamil/Hindi use the full card width; side menu always shown */
+@media (min-width:1024px){
+  html body p.verse-en, html body p.font-tamil, html body p.font-hindi{max-width:none !important}
+  html body aside.sidebar{transform:none !important; box-shadow:var(--shadow-lg)}
+  html body header.sticky.top-0, html body div.transition-all:has(> main){padding-left:292px !important}
+  html body aside.sidebar button[aria-label="Close sidebar"]{display:none !important}
+  html body header .toc-btn, html body header button[aria-label="Table of contents"]{display:none !important}
+}
